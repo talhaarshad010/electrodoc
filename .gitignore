@@ -1,0 +1,30 @@
+# Environment & secrets (NEVER commit)
+.env
+.env.*
+*.env
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android build outputs & local config
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/local.properties
+**/android/.cxx/
+**/android/.kotlin/
+*.keystore
+!**/android/app/debug.keystore
+
+# iOS build outputs
+**/ios/build/
+**/ios/Pods/
