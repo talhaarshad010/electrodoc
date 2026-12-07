@@ -137,7 +137,7 @@ export function HomeScreen() {
         subtitle={businessProfile.businessName}
         rightElement={
           <StatusBadge
-            label={connected ? 'MongoDB Live' : 'Offline'}
+            label={connected ? 'Live' : 'Offline'}
             tone={connected ? 'success' : 'danger'}
           />
         }
@@ -258,8 +258,8 @@ export function HomeScreen() {
                         periodStats.plNet > 0
                           ? colors.success
                           : periodStats.plNet < 0
-                          ? colors.danger
-                          : colors.textPrimary,
+                            ? colors.danger
+                            : colors.textPrimary,
                     },
                   ]}
                 >
@@ -404,7 +404,7 @@ export function HomeScreen() {
                   style={[
                     styles.listRow,
                     index < periodStats.recentEntries.length - 1 &&
-                      styles.rowDivider,
+                    styles.rowDivider,
                   ]}
                 >
                   <View
