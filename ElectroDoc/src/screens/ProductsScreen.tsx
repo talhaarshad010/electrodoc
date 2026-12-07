@@ -152,7 +152,7 @@ export function ProductsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScreenHeader
         title="Iron Products"
         subtitle={`${products.length} item(s) in catalog`}

@@ -55,7 +55,7 @@ export function ProfitLossDetailScreen() {
 
   if (!round) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <ScreenHeader
           title="Investment Round"
           onBack={() => navigation.goBack()}
@@ -163,7 +163,7 @@ export function ProfitLossDetailScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScreenHeader
         title={round.roundNumber}
         subtitle={round.title}

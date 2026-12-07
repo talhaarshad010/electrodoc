@@ -40,7 +40,7 @@ export function BillDetailScreen() {
 
   if (!bill) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <ScreenHeader title="Bill Detail" onBack={() => navigation.goBack()} />
         <EmptyState
           title="Bill not found"
@@ -119,7 +119,7 @@ export function BillDetailScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScreenHeader
         title={bill.billNumber}
         subtitle={formatShortDate(bill.billDate)}

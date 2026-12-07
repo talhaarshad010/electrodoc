@@ -44,7 +44,7 @@ export function OrderDetailScreen() {
 
   if (!order) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <ScreenHeader title="Order Detail" onBack={() => navigation.goBack()} />
         <EmptyState
           title="Order not found"
@@ -93,7 +93,7 @@ export function OrderDetailScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScreenHeader
         title={order.orderNumber}
         subtitle={`Ordered ${formatShortDate(order.orderDate)}`}

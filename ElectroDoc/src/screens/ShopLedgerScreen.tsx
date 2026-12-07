@@ -77,7 +77,7 @@ export function ShopLedgerScreen() {
 
   if (!shop) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <ScreenHeader title="Shop Ledger" onBack={() => navigation.goBack()} />
         <EmptyState
           title="Shop not found"
@@ -156,7 +156,7 @@ export function ShopLedgerScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScreenHeader
         title={shop.shopName}
         subtitle={`${shop.ownerName}${shop.cityArea ? ` • ${shop.cityArea}` : ''}`}

@@ -89,7 +89,7 @@ export function ProfitLossScreen() {
   const isOverallProfit = periodSummary.netProfitLoss >= 0;
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <ScreenHeader
         title="Profit & Loss"
         subtitle={`${monthRounds.length} round(s) in ${periodLabel}`}
