@@ -14,8 +14,8 @@ import {
   Shop,
 } from '../types/models';
 
-// Forwarded to PC localhost:5000 via `adb reverse tcp:5000 tcp:5000`
-export const API_BASE_URL = 'http://127.0.0.1:5000/api';
+// Live Vercel production backend
+export const API_BASE_URL = 'https://electrodoc-sigma.vercel.app/api';
 
 let currentToken: string | null = null;
 let unauthorizedHandler: (() => void) | null = null;
