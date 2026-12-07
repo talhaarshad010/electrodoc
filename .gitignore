@@ -1,6 +1,4 @@
 # Environment & secrets (NEVER commit)
-.env
-.env.*
 *.env
 
 # Dependencies
@@ -16,6 +14,7 @@ yarn-error.log*
 Thumbs.db
 
 # Android build outputs & local config
+*.apk
 **/android/.gradle/
 **/android/build/
 **/android/app/build/
@@ -28,3 +27,4 @@ Thumbs.db
 # iOS build outputs
 **/ios/build/
 **/ios/Pods/
+config.bat
