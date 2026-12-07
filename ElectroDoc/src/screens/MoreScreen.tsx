@@ -14,12 +14,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Building2,
   ChevronRight,
-  Database,
   KeyRound,
   LogOut,
   Package,
   Printer,
-  RefreshCw,
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react-native';
@@ -28,7 +26,6 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { FormField } from '../components/FormField';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { StatusBadge } from '../components/StatusBadge';
 import { RootStackParamList } from '../navigation/types';
 import { useAppStore } from '../store/AppStoreContext';
 import { useAuth } from '../store/AuthContext';
@@ -40,11 +37,8 @@ export function MoreScreen() {
   const {
     businessProfile,
     products,
-    shops,
     investmentRounds,
     profitSummary,
-    connected,
-    error,
     refreshing,
     refreshAll,
   } = useAppStore();
@@ -182,7 +176,6 @@ export function MoreScreen() {
             onPress={() => navigation.navigate('BusinessProfile')}
             style={({ pressed }) => [
               styles.menuRow,
-              styles.divider,
               pressed && styles.pressedRow,
             ]}
           >
@@ -195,31 +188,6 @@ export function MoreScreen() {
               </Text>
             </View>
             <ChevronRight size={18} color={colors.textMuted} />
-          </Pressable>
-
-          <Pressable
-            onPress={refreshAll}
-            style={({ pressed }) => [
-              styles.menuRow,
-              pressed && styles.pressedRow,
-            ]}
-          >
-            <Database
-              size={18}
-              color={connected ? colors.success : colors.danger}
-            />
-            <View style={styles.menuTextWrap}>
-              <Text style={styles.menuTitle}>Node.js + MongoDB Sync</Text>
-              <Text style={styles.meta}>
-                {connected
-                  ? `Connected • ${shops.length} shop(s) synced`
-                  : error || 'Disconnected — tap to retry'}
-              </Text>
-            </View>
-            <StatusBadge
-              label={connected ? 'Online' : 'Offline'}
-              tone={connected ? 'success' : 'danger'}
-            />
           </Pressable>
         </Card>
 
@@ -269,17 +237,6 @@ export function MoreScreen() {
             </View>
           </Pressable>
         </Card>
-
-        <Pressable
-          onPress={refreshAll}
-          style={({ pressed }) => [
-            styles.syncBtn,
-            pressed && styles.pressedRow,
-          ]}
-        >
-          <RefreshCw size={15} color={colors.textSecondary} />
-          <Text style={styles.syncBtnText}>Sync Latest Data from MongoDB</Text>
-        </Pressable>
       </ScrollView>
 
       {/* Change Password Modal */}
@@ -401,22 +358,6 @@ const styles = StyleSheet.create({
   divider: {
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
-  },
-  syncBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-    paddingVertical: spacing.md,
-    borderRadius: radii.sm,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  syncBtnText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: colors.textSecondary,
   },
   modalBackdrop: {
     flex: 1,

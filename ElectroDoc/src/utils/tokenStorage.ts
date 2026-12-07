@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { OwnerUser } from '../api/client';
+import { BootstrapResponse, OwnerUser } from '../api/client';
 
 const SESSION_KEY = '@electrodoc/auth_session';
+const DATA_CACHE_KEY = '@electrodoc/bootstrap_cache';
 
 export interface StoredSession {
   token: string;
@@ -39,7 +40,26 @@ export async function loadAuthSession(): Promise<StoredSession | null> {
 export async function clearAuthSession(): Promise<void> {
   try {
     await AsyncStorage.removeItem(SESSION_KEY);
+    await AsyncStorage.removeItem(DATA_CACHE_KEY);
   } catch (err) {
     console.warn('[tokenStorage] Failed to clear session:', err);
+  }
+}
+
+export async function saveBootstrapCache(data: BootstrapResponse): Promise<void> {
+  try {
+    await AsyncStorage.setItem(DATA_CACHE_KEY, JSON.stringify(data));
+  } catch (err) {
+    console.warn('[tokenStorage] Failed to save cache:', err);
+  }
+}
+
+export async function loadBootstrapCache(): Promise<BootstrapResponse | null> {
+  try {
+    const raw = await AsyncStorage.getItem(DATA_CACHE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as BootstrapResponse;
+  } catch {
+    return null;
   }
 }

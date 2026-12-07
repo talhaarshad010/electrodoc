@@ -17,6 +17,7 @@ import {
   ShopInput,
 } from '../api/client';
 import { initialBusinessProfile } from '../data/sampleData';
+import { loadBootstrapCache, saveBootstrapCache } from '../utils/tokenStorage';
 import {
   Bill,
   BusinessProfile,
@@ -120,11 +121,11 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [connected, setConnected] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const loadBootstrap = useCallback(async (isRefresh = false) => {
+  const loadBootstrap = useCallback(async (isRefresh = false, silent = false) => {
     try {
       if (isRefresh) {
         setRefreshing(true);
-      } else {
+      } else if (!silent) {
         setLoading(true);
       }
       setError(null);
@@ -137,6 +138,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       setLedgerEntries(data.ledgerEntries);
       setInvestmentRounds(data.investmentRounds || []);
       setConnected(true);
+      saveBootstrapCache(data).catch(() => {});
     } catch (err: any) {
       setConnected(false);
       setError(err?.message || 'Unable to connect to ElectroDoc server');
@@ -147,7 +149,28 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    loadBootstrap(false);
+    let active = true;
+    async function hydrateAndSync() {
+      const cached = await loadBootstrapCache();
+      if (cached && active) {
+        setBusinessProfile(cached.businessProfile);
+        setProducts(cached.products || []);
+        setShops(cached.shops || []);
+        setOrders(cached.orders || []);
+        setBills(cached.bills || []);
+        setLedgerEntries(cached.ledgerEntries || []);
+        setInvestmentRounds(cached.investmentRounds || []);
+        setConnected(true);
+        setLoading(false);
+        loadBootstrap(false, true);
+      } else if (active) {
+        loadBootstrap(false, false);
+      }
+    }
+    hydrateAndSync();
+    return () => {
+      active = false;
+    };
   }, [loadBootstrap]);
 
   const refreshAll = useCallback(async () => {

@@ -1,16 +1,17 @@
 import React from 'react';
-import { StatusBar } from 'react-native';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { AuthScreen } from './src/screens/AuthScreen';
 import { AppStoreProvider } from './src/store/AppStoreContext';
 import { AuthProvider, useAuth } from './src/store/AuthContext';
+import { colors } from './src/theme/theme';
 
 function RootGate() {
   const { token, restoring } = useAuth();
 
   if (restoring) {
-    return null;
+    return <View style={styles.root} />;
   }
 
   if (!token) {
@@ -26,7 +27,7 @@ function RootGate() {
 
 export default function App() {
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider style={styles.root}>
       <StatusBar barStyle="dark-content" />
       <AuthProvider>
         <RootGate />
@@ -34,3 +35,10 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+});
